@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SOC Alert Analyst</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main>
+  <header><h1>SOC Alert Analyst</h1><p>Read-only анализ алертов. Решения подтверждает аналитик.</p></header>
+  {% if token %}<p class="notice">Авторизованный просмотр</p>{% endif %}
+  <table><thead><tr><th>ID</th><th>Время</th><th>Правило</th><th>Актив</th><th>Вердикт</th><th>Серьёзность</th><th>Статус</th></tr></thead>
+  <tbody>{% for alert in alerts %}<tr>
+    <td><a href="/reports/{{ alert.id }}">{{ alert.id }}</a></td>
+    <td>{{ alert.alert.timestamp.strftime('%Y-%m-%d %H:%M UTC') }}</td>
+    <td>{{ alert.alert.rule_name }}<small>{{ alert.alert.source }} / {{ alert.alert.rule_id }}</small></td>
+    <td>{{ alert.alert.asset or '—' }}</td>
+    {% set report = reports[alert.id] %}
+    <td>{% if report %}<a href="/reports/{{ alert.id }}">{{ report.analysis.verdict.value }}</a>{% else %}—{% endif %}</td>
+    <td>{% if report %}<span class="severity {{ report.analysis.severity.value }}">{{ report.analysis.severity.value }}</span>{% else %}—{% endif %}</td>
+    <td>{{ alert.status.value }}</td>
+  </tr>{% else %}<tr><td colspan="7">Алертов пока нет. Отправьте JSON через POST /alerts или используйте CLI.</td></tr>{% endfor %}
+  </tbody></table>
+  <footer>JSON API: <code>GET /alerts</code> · <code>GET /reports/{id}?format=json</code> · Экспорт: <code>.json</code>, <code>.md</code></footer>
+</main></body></html>

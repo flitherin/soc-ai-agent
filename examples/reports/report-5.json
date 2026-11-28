@@ -1,0 +1,184 @@
+{
+  "id": 5,
+  "alert_id": 5,
+  "created_at": "2026-11-28T20:29:51.825379Z",
+  "alert": {
+    "id": "demo-backup-005",
+    "timestamp": "2026-11-26T02:00:00Z",
+    "rule_name": "Successful backup completed",
+    "rule_id": "7000",
+    "source": "json",
+    "severity_raw": "informational",
+    "asset": "web01",
+    "user": "svc-backup",
+    "src_ip": null,
+    "dst_ip": null,
+    "domain": null,
+    "process": "/usr/bin/backup-agent",
+    "file_hash": null,
+    "raw_payload": {
+      "id": "demo-backup-005",
+      "timestamp": "2026-11-26T02:00:00Z",
+      "rule_name": "Successful backup completed",
+      "rule_id": "7000",
+      "severity": "informational",
+      "asset": "web01",
+      "user": "svc-backup",
+      "process": "/usr/bin/backup-agent",
+      "message": "successful backup",
+      "mitre_techniques": []
+    },
+    "mitre_techniques": [],
+    "fingerprint": "a3ebe5d2add11461d03eddab10c2962dd8693c7a6dcac624a8fea2a6894c3843"
+  },
+  "enrichment": {
+    "items": [
+      {
+        "name": "asset",
+        "status": "success",
+        "data": {
+          "found": true,
+          "asset": "web01",
+          "criticality": "high",
+          "owner": "Platform team",
+          "role": "Public web application"
+        },
+        "error": null,
+        "duration_ms": 0.02893999999287189,
+        "cached": true,
+        "attempts": 0
+      },
+      {
+        "name": "user",
+        "status": "success",
+        "data": {
+          "found": true,
+          "user": "svc-backup",
+          "department": "Infrastructure",
+          "privileges": "service_account",
+          "usual_hours": "00:00-04:00 UTC"
+        },
+        "error": null,
+        "duration_ms": 0.06669000003967085,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "name": "history",
+        "status": "success",
+        "data": {
+          "days": 30,
+          "count": 2,
+          "similar_alerts": [
+            {
+              "id": 4,
+              "external_id": "demo-login-004",
+              "timestamp": "2026-11-26T13:00:00+00:00",
+              "rule_name": "Failed login from VPN",
+              "asset": "web01",
+              "user": "admin",
+              "verdict": null,
+              "severity": null
+            },
+            {
+              "id": 2,
+              "external_id": "demo-scanner-002",
+              "timestamp": "2026-11-26T11:00:00+00:00",
+              "rule_name": "Approved vulnerability scan detected",
+              "asset": "web01",
+              "user": "scanner-service",
+              "verdict": "likely_false_positive",
+              "severity": "informational"
+            }
+          ]
+        },
+        "error": null,
+        "duration_ms": 17.940379000037865,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "name": "known_activity",
+        "status": "success",
+        "data": {
+          "matched": true,
+          "activities": [
+            {
+              "name": "backup-agent",
+              "src_ips": [],
+              "rule_ids": [],
+              "processes": [
+                "/usr/bin/backup-agent"
+              ],
+              "description": "Штатный агент резервного копирования"
+            }
+          ],
+          "src_ip_in_vpn_range": false,
+          "maintenance_windows": [
+            "routine-linux-maintenance"
+          ],
+          "evaluated_at": "2026-11-28T23:29:51.783670+03:00"
+        },
+        "error": null,
+        "duration_ms": 0.19034000001738605,
+        "cached": false,
+        "attempts": 1
+      },
+      {
+        "name": "reputation",
+        "status": "disabled",
+        "data": {},
+        "error": "Плагин отключён или необходимый ключ не настроен",
+        "duration_ms": 0.0,
+        "cached": false,
+        "attempts": 0
+      }
+    ],
+    "data_gaps": [
+      "Обогатитель reputation недоступен (disabled): Плагин отключён или необходимый ключ не настроен"
+    ],
+    "suspicious_input_indicators": []
+  },
+  "analysis": {
+    "summary": "Активность соответствует известному легитимному сценарию; нужна проверка контекста.",
+    "verdict": "likely_false_positive",
+    "confidence": "medium",
+    "confidence_reason": "Детерминированная демо-оценка; для реального расследования используйте LLM и ручной анализ.",
+    "severity": "informational",
+    "evidence_for_attack": [],
+    "evidence_against": [
+      {
+        "fact": "Событие сопоставлено с разрешённой активностью.",
+        "source": "enrichment.known_activity"
+      }
+    ],
+    "mitre_techniques": [],
+    "data_gaps": [
+      "Обогатитель reputation: disabled",
+      "Обогатитель reputation недоступен (disabled): Плагин отключён или необходимый ключ не настроен"
+    ],
+    "recommendations": [
+      {
+        "action": "Сопоставить наблюдения с исходными событиями и подтвердить вердикт аналитиком.",
+        "owner": "SOC analyst",
+        "urgency": "medium"
+      }
+    ],
+    "requires_human_confirmation": true,
+    "hypotheses": [
+      {
+        "name": "Требуется проверка альтернативных объяснений",
+        "supporting": [],
+        "refuting": [
+          "Событие сопоставлено с разрешённой активностью."
+        ]
+      }
+    ]
+  },
+  "status": "completed",
+  "llm_provider": "mock",
+  "llm_model": "offline-demo",
+  "prompt_version": "1.0.0",
+  "llm_error": null,
+  "deterministic_flags": []
+}

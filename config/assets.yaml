@@ -1,0 +1,17 @@
+assets:
+  dc01:
+    criticality: critical
+    owner: Infrastructure team
+    role: Active Directory domain controller
+  finance-db01:
+    criticality: critical
+    owner: Finance IT
+    role: Financial database
+  web01:
+    criticality: high
+    owner: Platform team
+    role: Public web application
+  analyst-laptop:
+    criticality: medium
+    owner: SOC
+    role: Analyst workstation

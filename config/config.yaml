@@ -1,0 +1,65 @@
+# SOC Alert Analyst — read-only triage
+# Все секреты задаются ТОЛЬКО переменными окружения, см. .env.example.
+database:
+  # PostgreSQL: postgresql://soc:PASSWORD@db:5432/soc (пароль лучше передать через SOC_DATABASE__URL)
+  url: sqlite:///./data/soc_analyst.db
+
+llm:
+  # mock — детерминированная демо-модель без сети; ollama/openai/anthropic — реальные провайдеры.
+  provider: mock
+  model: llama3.1:8b
+  endpoint: http://localhost:11434
+  timeout_seconds: 60
+  max_tokens_per_alert: 8192
+  daily_request_limit: 1000
+  temperature: 0
+
+queue:
+  workers: 2
+  max_size: 1000
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  max_request_bytes: 1048576
+  # SlowAPI/Redis не требуются для демо: лимит хранится в памяти процесса.
+  rate_limit: 60/minute
+
+enrichment:
+  enabled: true
+  asset_inventory: ./config/assets.yaml
+  user_inventory: ./config/users.yaml
+  history_days: 30
+  timeout_seconds: 5
+  retries: 1
+  cache_ttl_seconds: 300
+  # Плагин репутации автоматически выключен без VT_API_KEY/ABUSEIPDB_API_KEY.
+  reputation_enabled: true
+  # Включается только при настроенном read-only SIEM-адаптере.
+  related_logs_enabled: false
+
+# Сравнение выполняется без учёта регистра и по нормализованному имени хоста.
+critical_assets:
+  - dc01
+  - finance-db01
+vpn_networks:
+  - 10.20.0.0/16
+known_activities:
+  - name: approved-vulnerability-scanner
+    src_ips: [10.10.5.20]
+    rule_ids: ["2502", "40101"]
+    description: Сканер уязвимостей, согласованный ИБ
+  - name: backup-agent
+    processes: [/usr/bin/backup-agent]
+    description: Штатный агент резервного копирования
+maintenance_windows:
+  - name: routine-linux-maintenance
+    start_hour: 1
+    end_hour: 3
+    assets: [web01]
+
+log_level: INFO
+audit_file: ./data/audit.jsonl
+prompt_file: ./prompts/analyzer_system.md
+# 0 отключает периодический опрос. Адаптер настраивается переменными WAZUH_*.
+siem_poll_seconds: 0

@@ -1,0 +1,1 @@
+{"id":"eval-08","timestamp":"2026-11-01T16:00:00Z","rule_name":"SSH authentication anomaly","rule_id":"E008","severity":"high","asset":"web01","user":"root","src_ip":"198.51.100.40","message":"SSH brute force: 250 failures in one minute","mitre_techniques":[{"id":"T1110","name":"Brute Force"}],"_expected":{"verdict":"likely_true_positive","severity":"high","category":"true"}}

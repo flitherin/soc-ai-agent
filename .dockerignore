@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+.env
+.venv/
+data/
+tests/
+evals/
+*.db
+.coverage

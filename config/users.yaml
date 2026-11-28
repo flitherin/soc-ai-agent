@@ -1,0 +1,13 @@
+users:
+  alice:
+    department: Finance
+    privileges: standard
+    usual_hours: "09:00-18:00 UTC"
+  admin:
+    department: Infrastructure
+    privileges: domain_admin
+    usual_hours: "08:00-20:00 UTC"
+  svc-backup:
+    department: Infrastructure
+    privileges: service_account
+    usual_hours: "00:00-04:00 UTC"

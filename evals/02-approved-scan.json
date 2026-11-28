@@ -1,0 +1,1 @@
+{"id":"eval-02","timestamp":"2026-11-01T11:00:00Z","rule_name":"Approved vulnerability scan","rule_id":"2502","severity":"medium","asset":"web01","user":"scanner","src_ip":"10.10.5.20","message":"approved scan from vulnerability management","_expected":{"verdict":"likely_false_positive","severity":"informational","category":"false"}}

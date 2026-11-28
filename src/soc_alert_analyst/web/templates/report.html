@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отчёт #{{ report.id }} — SOC Alert Analyst</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><a href="/">← Все алерты</a>
+<header><h1>{{ report.alert.rule_name }}</h1><p>{{ report.alert.id }} · {{ report.alert.timestamp }} · {{ report.alert.source }}</p></header>
+<section class="summary"><span class="severity {{ report.analysis.severity.value }}">{{ report.analysis.severity.value }}</span>
+<strong>{{ report.analysis.verdict.value }}</strong> · уверенность {{ report.analysis.confidence.value }}
+<p>{{ report.analysis.summary }}</p><p><strong>Причина уверенности:</strong> {{ report.analysis.confidence_reason }}</p>
+<p class="warning">Требуется подтверждение человека: {{ 'ДА' if report.analysis.requires_human_confirmation else 'нет' }}</p></section>
+<nav><a href="/reports/{{ report.alert_id }}/export.json">Скачать JSON</a> · <a href="/reports/{{ report.alert_id }}/export.md">Скачать Markdown</a></nav>
+<div class="columns"><section><h2>За атаку</h2><ul>{% for item in report.analysis.evidence_for_attack %}<li>{{ item.fact }} <small>Источник: {{ item.source }}</small></li>{% else %}<li>Не указаны</li>{% endfor %}</ul></section>
+<section><h2>Против</h2><ul>{% for item in report.analysis.evidence_against %}<li>{{ item.fact }} <small>Источник: {{ item.source }}</small></li>{% else %}<li>Не указаны</li>{% endfor %}</ul></section></div>
+<section><h2>Рекомендации</h2><ul>{% for item in report.analysis.recommendations %}<li><strong>[{{ item.urgency }}] {{ item.owner }}</strong>: {{ item.action }}</li>{% endfor %}</ul></section>
+<section><h2>MITRE ATT&amp;CK</h2><ul>{% for item in report.analysis.mitre_techniques %}<li><code>{{ item.id }}</code> {{ item.name }}</li>{% else %}<li>Не указаны</li>{% endfor %}</ul></section>
+<section><h2>Гипотезы</h2>{% for item in report.analysis.hypotheses %}<h3>{{ item.name }}</h3><p>Подтверждает: {{ item.supporting|join('; ') or '—' }}</p><p>Опровергает: {{ item.refuting|join('; ') or '—' }}</p>{% else %}<p>Не указаны</p>{% endfor %}</section>
+<section><h2>Пробелы в данных</h2><ul>{% for gap in report.analysis.data_gaps %}<li>{{ gap }}</li>{% else %}<li>Не выявлены</li>{% endfor %}</ul></section>
+<section><h2>Обогащение</h2><table><tr><th>Плагин</th><th>Статус</th><th>Попытки</th><th>Ошибка</th></tr>{% for item in report.enrichment.items %}<tr><td>{{ item.name }}</td><td>{{ item.status }}</td><td>{{ item.attempts }}{% if item.cached %} (кэш){% endif %}</td><td>{{ item.error or '—' }}</td></tr>{% endfor %}</table></section>
+<section><h2>Нормализованный алерт</h2><pre>{{ report.alert.sanitized_dict()|tojson(indent=2) }}</pre></section>
+<footer>LLM: {{ report.llm_provider }}/{{ report.llm_model }} · промпт {{ report.prompt_version }}<br>Детерминированные правила: {{ report.deterministic_flags|join(', ') or 'не сработали' }}{% if report.llm_error %}<br>Ошибка LLM: {{ report.llm_error }}{% endif %}</footer>
+</main></body></html>

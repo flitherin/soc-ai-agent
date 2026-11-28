@@ -1,0 +1,1 @@
+{"id":"eval-10","timestamp":"2026-11-01T18:00:00Z","rule_name":"Vulnerability scan from unknown host","rule_id":"E010","severity":"medium","asset":"analyst-laptop","user":"unknown","src_ip":"192.0.2.100","message":"network vulnerability scan detected; source is not in approved scanner inventory","_expected":{"verdict":"undetermined","severity":"medium","category":"ambiguous"}}

@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SOC_CONFIG: /app/config/config.yaml
+      # Доступ закрыт, если не задан SOC_API_TOKEN или SOC_API_PASSWORD.
+      SOC_API_TOKEN: ${SOC_API_TOKEN:-}
+      SOC_API_USERNAME: ${SOC_API_USERNAME:-soc}
+      SOC_API_PASSWORD: ${SOC_API_PASSWORD:-}
+      SOC_LLM__PROVIDER: ${SOC_LLM__PROVIDER:-mock}
+      SOC_LLM__MODEL: ${SOC_LLM__MODEL:-offline-demo}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SOC_LLM_API_KEY: ${SOC_LLM_API_KEY:-}
+      VT_API_KEY: ${VT_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      WAZUH_ENDPOINT: ${WAZUH_ENDPOINT:-}
+      WAZUH_USERNAME: ${WAZUH_USERNAME:-}
+      WAZUH_PASSWORD: ${WAZUH_PASSWORD:-}
+    volumes:
+      - soc-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  soc-data:

@@ -1,0 +1,1 @@
+{"id":"eval-05","timestamp":"2026-11-01T14:00:00Z","rule_name":"Single failed login","rule_id":"E005","severity":"low","asset":"web01","user":"alice","src_ip":"10.20.2.10","message":"failed login once","_expected":{"verdict":"undetermined","severity":"medium","category":"ambiguous"}}
